@@ -1,0 +1,23 @@
+spring:
+  profiles:
+    default: local
+  datasource:
+    url: ${DB_URL:jdbc:oracle:thin:@localhost:1521:XEPDB1}
+    username: ${DB_USERNAME:system}
+    password: ${DB_PASSWORD}
+    driver-class-name: oracle.jdbc.OracleDriver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  data:
+    redis:
+      host: localhost
+      port: 6379
+server:
+  port: 8080
+logging:
+  level:
+    com.ticketing: DEBUG                      # 우리 코드 로그
+    p6spy: INFO                               # 실행되는 SQL (? 에 값이 채워진 상태)
+    org.springframework.web: DEBUG            # 요청 매핑/예외 처리 정보
