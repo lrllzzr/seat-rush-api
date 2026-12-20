@@ -42,6 +42,7 @@ where id = ? and event_id = ? and status = 'AVAILABLE'
 | GET | `/api/events/{eventId}/seats` | 좌석 목록 |
 | POST | `/api/events/{eventId}/seats/{seatId}/hold?userId=` | 좌석 선점 (이미 선점되면 `409`) |
 | DELETE | `/api/events/{eventId}/seats/{seatId}/hold?userId=` | 내 선점 해제 |
+| GET | `/api/events/{eventId}/myHolds?userId=` | 내 선점 목록 `[{ seatId, expiresIn }]` |
 | POST | `/api/reservations` | 예매 확정 `{ eventId, userId, seatIds[] }` → `201` |
 | GET | `/api/reservations?userId=` | 내 예매 내역 |
 | DELETE | `/api/reservations/{id}?userId=` | 예매 취소 |

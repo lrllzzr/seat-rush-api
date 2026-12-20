@@ -74,7 +74,7 @@ public class ReservationService {
         TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
             @Override
             public void afterCommit() {
-                ids.forEach(id -> seatHoldService.release(eventId, id));
+                ids.forEach(id -> seatHoldService.release(eventId, id, userId));
             }
         });
         return saved;

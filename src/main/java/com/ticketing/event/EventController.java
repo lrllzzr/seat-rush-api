@@ -41,6 +41,12 @@ public class EventController {
         return seatHoldService.ttlSeconds(eventId, seatId);
     }
 
+    /** 내 선점 목록: [{seatId, expiresIn}, ...] */
+    @GetMapping("/{eventId}/myHolds")
+    public List<HoldResponse> myHolds(@PathVariable Long eventId, @RequestParam String userId) {
+        return seatHoldService.myHolds(eventId, userId);
+    }
+
     @DeleteMapping("/{eventId}/seats/{seatId}/hold")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void release(@PathVariable Long eventId, @PathVariable Long seatId, @RequestParam String userId) {

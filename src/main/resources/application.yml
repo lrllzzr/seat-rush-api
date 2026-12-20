@@ -14,6 +14,8 @@ spring:
     redis:
       host: localhost
       port: 6379
+jwt:
+  secret: ${JWT_SECRET:dev-only-secret-change-me-0123456789abcdef}   # 32바이트 이상. 운영에서는 환경변수로 교체
 server:
   port: 8080
 logging:
